@@ -1,0 +1,204 @@
+/* --- Warna Tema (Stroberi Modern) --- */
+:root {
+    --color-primary-red: #dc3545;       /* Merah Stroberi (Header, Aksen Utama) */
+    --color-secondary-green: #28a745;   /* Hijau Daun (Hover & Highlight) */
+    --color-main-dark: #343a40;         /* Teks Utama */
+    --color-main-bg: #f8f9fa;           /* Latar Belakang Body */
+    --color-card-bg: #ffffff;           /* Latar Belakang Card/Main Content */
+    --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+
+body {
+    font-family: var(--font-primary); 
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-main-bg); 
+    color: var(--color-main-dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- HEADER (Mengganti Abu-abu Tua dengan Merah Stroberi) --- */
+header {
+    background-color: var(--color-primary-red);
+    color: var(--color-main-bg);
+    padding: 15px 0;
+    text-align: center;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 15px 50px;
+    border-radius: 25px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    font-size: 2em;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* --- MAIN CONTAINER (2 Kolom) --- */
+.container {
+    display: flex;
+    gap: 30px; 
+    max-width: 1200px;
+    margin: 0px auto 30px auto; 
+    padding: 0 20px;
+    flex-grow: 1;
+}
+
+/* --- SIDEBAR (Tombol Navigasi) --- */
+.sidebar {
+    flex: 0 0 220px; 
+    background-color: transparent; 
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+.sidebar button {
+    background-color: var(--color-main-dark); /* Warna Tombol Default Hitam/Gelap */
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    text-align: center;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 20px; 
+    transition: all 0.3s ease;
+    font-weight: 500;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    text-transform: uppercase;
+}
+
+.sidebar button:hover {
+    background-color: var(--color-primary-red); /* Merah Stroberi saat Hover */
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.5);
+}
+
+/* --- MAIN CONTENT (Konten Utama) --- */
+.main-content {
+    flex: 1;
+    background-color: var(--color-card-bg); /* Putih Bersih */
+    padding: 40px;
+    border-radius: 25px; 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
+    color: var(--color-main-dark);
+    border: 3px solid var(--color-primary-red); /* Garis Merah Stroberi di tepi konten */
+}
+
+.content-section {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.main-content h2 {
+    color: var(--color-main-dark); 
+    border-bottom: 2px solid var(--color-primary-red); /* Garis Bawah Merah Stroberi */
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+    font-weight: 600; 
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* --- GAYA FORMULIR PENDAFTARAN (Daftar Adit) --- */
+
+.registration-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--color-main-bg); /* Latar belakang form putih */
+    border-radius: 8px;
+    border: 1px solid var(--color-secondary-green); /* Border Hijau */
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-primary-red); /* Label berwarna Merah Stroberi */
+}
+
+input[type="text"], 
+input[type="number"], 
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; 
+    font-family: var(--font-primary);
+    font-size: 1em;
+    transition: border-color 0.3s;
+    background-color: white; 
+    color: #333;
+}
+
+input[type="text"]:focus, 
+input[type="number"]:focus, 
+textarea:focus {
+    border-color: var(--color-secondary-green); /* Border Hijau Daun saat fokus */
+    outline: none;
+    box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: var(--color-primary-red); /* Tombol Merah Stroberi */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.submit-btn:hover {
+    background-color: var(--color-secondary-green); /* Hijau Daun saat di-hover */
+    transform: translateY(-2px);
+}
+
+/* --- GAYA KARTU ANGGOTA (Untuk Section Anggota Adit) --- */
+.anggota-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.anggota-card {
+    background-color: #fff0f0; /* Latar Merah Muda Sangat Terang */
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--color-primary-red);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.anggota-card h3 {
+    color: var(--color-main-dark);
+    font-size: 1.3em;
+    border-bottom: 1px dashed var(--color-secondary-green);
+    padding-bottom: 5px;
+}
+
+.anggota-card p strong {
+    color: var(--color-primary-red); /* Label Merah Stroberi */
+    font-weight: 600;
+}
